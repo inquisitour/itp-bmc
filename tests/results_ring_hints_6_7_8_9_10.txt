@@ -1,0 +1,26 @@
+ring hints 2026-11-24, ITP_MAXCROSS=10000000, timeout 300s
+n=6 | base | Fixpoint reached! | last bound=6 | interpolation queries=19 | largest interpolant=57 | time=0.08s peakmem=5492KB | abc pdr: proved
+n=6 | adj | Fixpoint reached! | last bound=1 | interpolation queries=6 | largest interpolant=54 | time=0.02s peakmem=5508KB | abc pdr: proved
+n=6 | adjgap | Fixpoint reached! | last bound=2 | interpolation queries=8 | largest interpolant=48 | time=0.03s peakmem=5524KB | abc pdr: proved
+n=6 | all | Fixpoint reached! | last bound=1 | interpolation queries=6 | largest interpolant=59 | time=0.03s peakmem=5508KB | abc pdr: proved
+n=6 | false | Counterexample found at bound 5 | last bound=5 | interpolation queries=10 | largest interpolant=42 | time=(not recorded, script bug) | abc pdr: counterexample | abc bmc3 depth=5
+n=7 | base | Fixpoint reached! | last bound=7 | interpolation queries=22 | largest interpolant=156 | time=0.11s peakmem=5580KB | abc pdr: proved
+n=7 | adj | Fixpoint reached! | last bound=1 | interpolation queries=7 | largest interpolant=131 | time=0.07s peakmem=6240KB | abc pdr: proved
+n=7 | adjgap | Fixpoint reached! | last bound=2 | interpolation queries=8 | largest interpolant=134 | time=0.05s peakmem=5596KB | abc pdr: proved
+n=7 | all | Fixpoint reached! | last bound=1 | interpolation queries=7 | largest interpolant=123 | time=0.05s peakmem=5572KB | abc pdr: proved
+n=7 | false | Counterexample found at bound 6 | last bound=6 | interpolation queries=14 | largest interpolant=118 | time=(not recorded, script bug) | abc pdr: counterexample | abc bmc3 depth=6
+n=8 | base | Fixpoint reached! | last bound=8 | interpolation queries=25 | largest interpolant=284 | time=0.18s peakmem=6080KB | abc pdr: proved
+n=8 | adj | Fixpoint reached! | last bound=1 | interpolation queries=7 | largest interpolant=313 | time=0.21s peakmem=13528KB | abc pdr: proved
+n=8 | adjgap | Fixpoint reached! | last bound=2 | interpolation queries=11 | largest interpolant=285 | time=0.16s peakmem=10696KB | abc pdr: proved
+n=8 | all | Fixpoint reached! | last bound=1 | interpolation queries=8 | largest interpolant=251 | time=0.13s peakmem=8708KB | abc pdr: proved
+n=8 | false | Counterexample found at bound 7 | last bound=7 | interpolation queries=18 | largest interpolant=320 | time=(not recorded, script bug) | abc pdr: counterexample | abc bmc3 depth=7
+n=9 | base | Fixpoint reached! | last bound=9 | interpolation queries=29 | largest interpolant=652 | time=0.58s peakmem=21640KB | abc pdr: proved
+n=9 | adj | Fixpoint reached! | last bound=1 | interpolation queries=8 | largest interpolant=649 | time=0.95s peakmem=38056KB | abc pdr: proved
+n=9 | adjgap | Fixpoint reached! | last bound=2 | interpolation queries=12 | largest interpolant=582 | time=0.29s peakmem=18460KB | abc pdr: proved
+n=9 | all | Fixpoint reached! | last bound=1 | interpolation queries=9 | largest interpolant=507 | time=0.85s peakmem=21852KB | abc pdr: proved
+n=9 | false | Counterexample found at bound 8 | last bound=8 | interpolation queries=23 | largest interpolant=488 | time=(not recorded, script bug) | abc pdr: counterexample | abc bmc3 depth=8
+n=10 | base | Fixpoint reached! | last bound=10 | interpolation queries=30 | largest interpolant=1324 | time=3.30s peakmem=106020KB | abc pdr: proved
+n=10 | adj | Fixpoint reached! | last bound=1 | interpolation queries=7 | largest interpolant=992 | time=2.56s peakmem=104064KB | abc pdr: proved
+n=10 | adjgap | Fixpoint reached! | last bound=2 | interpolation queries=9 | largest interpolant=1296 | time=0.65s peakmem=71184KB | abc pdr: proved
+n=10 | all | Fixpoint reached! | last bound=1 | interpolation queries=10 | largest interpolant=1509 | time=9.54s peakmem=161900KB | abc pdr: proved
+n=10 | false | Counterexample found at bound 9 | last bound=9 | interpolation queries=29 | largest interpolant=1497 | time=(not recorded, script bug) | abc pdr: counterexample | abc bmc3 depth=9
