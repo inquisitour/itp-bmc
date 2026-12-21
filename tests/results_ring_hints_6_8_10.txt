@@ -1,0 +1,16 @@
+ring hints 2026-12-21, ITP_MAXCROSS=10000000, timeout 300s
+n=6 | base | Fixpoint reached! | cert: CERTIFIED (5 disjuncts, 172 clauses) | last bound=6 | interpolation queries=19 | largest interpolant=57 | time=0.10s peakmem=5568KB | abc pdr: proved
+n=6 | adj | Fixpoint reached! | cert: CERTIFIED (5 disjuncts, 167 clauses) | last bound=1 | interpolation queries=6 | largest interpolant=54 | time=0.03s peakmem=5560KB | abc pdr: proved
+n=6 | adjgap | Fixpoint reached! | cert: CERTIFIED (5 disjuncts, 163 clauses) | last bound=2 | interpolation queries=8 | largest interpolant=48 | time=0.03s peakmem=5464KB | abc pdr: proved
+n=6 | all | Fixpoint reached! | cert: CERTIFIED (5 disjuncts, 196 clauses) | last bound=1 | interpolation queries=6 | largest interpolant=59 | time=0.03s peakmem=5560KB | abc pdr: proved
+n=6 | false | Counterexample found at bound 5 | last bound=5 | interpolation queries=10 | largest interpolant=42 | time=0.06s peakmem=5584KB | abc pdr: counterexample | abc bmc3 depth=5
+n=8 | base | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 1099 clauses) | last bound=8 | interpolation queries=25 | largest interpolant=284 | time=0.28s peakmem=6140KB | abc pdr: proved
+n=8 | adj | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 1148 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=313 | time=0.19s peakmem=13584KB | abc pdr: proved
+n=8 | adjgap | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 1177 clauses) | last bound=2 | interpolation queries=11 | largest interpolant=285 | time=0.18s peakmem=10648KB | abc pdr: proved
+n=8 | all | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 1226 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=251 | time=0.14s peakmem=8660KB | abc pdr: proved
+n=8 | false | Counterexample found at bound 7 | last bound=7 | interpolation queries=18 | largest interpolant=320 | time=0.11s peakmem=7264KB | abc pdr: counterexample | abc bmc3 depth=7
+n=10 | base | Fixpoint reached! | cert: CERTIFIED (8 disjuncts, 6369 clauses) | last bound=10 | interpolation queries=30 | largest interpolant=1324 | time=3.66s peakmem=106096KB | abc pdr: proved
+n=10 | adj | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 3387 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=992 | time=2.88s peakmem=104120KB | abc pdr: proved
+n=10 | adjgap | Fixpoint reached! | cert: CERTIFIED (5 disjuncts, 2501 clauses) | last bound=2 | interpolation queries=9 | largest interpolant=1296 | time=0.70s peakmem=71980KB | abc pdr: proved
+n=10 | all | Fixpoint reached! | cert: CERTIFIED (9 disjuncts, 8005 clauses) | last bound=1 | interpolation queries=10 | largest interpolant=1509 | time=10.17s peakmem=161852KB | abc pdr: proved
+n=10 | false | Counterexample found at bound 9 | last bound=9 | interpolation queries=29 | largest interpolant=1497 | time=2.27s peakmem=189020KB | abc pdr: counterexample | abc bmc3 depth=9
