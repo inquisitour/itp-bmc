@@ -340,7 +340,11 @@ def main():
     text = "\n".join(R)
     if a.report:
         open(a.report, "w").write(text + "\n")
-    print("\n".join(R[:6]))
+    head = next(i for i, l in enumerate(R) if l.startswith("output "))
+    print("\n".join(R[:head + 1]))
+    for l in R[head + 1:]:
+        if "REFUTED" in l:
+            print(l)
     return 0
 
 
