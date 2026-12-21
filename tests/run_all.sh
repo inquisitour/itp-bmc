@@ -7,6 +7,10 @@ export BMC_WORKDIR=/tmp/adiag
 mkdir -p $W/demo $W/fuzz $W/gated $W/ring /tmp/adiag
 [ -d /tmp/adiag/minisatp ] || cp -r "$ROOT/minisatp" /tmp/adiag/
 [ -x "$BMC" ] && [ -x "$A2B" ] && [ -x "$FUZZ" ] && command -v yosys-abc >/dev/null || { echo "missing bmc / aigtoaig / aigfuzz / yosys-abc"; exit 2; }
+# Python with python-sat for the certificate checker (tests/certify.py)
+PY="${PY:-$HOME/venv-itp/bin/python}"; [ -x "$PY" ] || PY=python3
+"$PY" -c "import pysat" 2>/dev/null || { echo "missing python-sat (set PY= to a python that has it)"; exit 2; }
+CERT=$W/cert.txt; CERTIFIED=0
 PASS=0; FAIL=0; WARN=0
 declare -A tally
 
@@ -15,7 +19,7 @@ sec_end()   { echo "[$SEC] ok=$((PASS-S_P)) warn=$((WARN-S_W)) FAILED=$((FAIL-S_
 
 check() {   # name aag aig
   local name=$1 aag=$2 aig=$3 o p ours pdr od= pd=
-  ours=$(timeout 120 "$BMC" 30 "$aag" 2>&1 | grep -E "Fixpoint reached|Counterexample found|Safe up to bound|ERROR" | tail -1)
+  ours=$(ITP_CERT=$CERT timeout 120 "$BMC" 30 "$aag" 2>&1 | grep -E "Fixpoint reached|Counterexample found|Safe up to bound|ERROR" | tail -1)
   pdr=$(timeout 60 yosys-abc -c "read_aiger $aig; pdr" 2>&1 | grep -E "Property proved|was asserted" | tail -1)
   case "$ours" in
     *Fixpoint*)       o=F;;
@@ -36,6 +40,7 @@ check() {   # name aag aig
   fi
   local verdict=ok
   if   [ $o = E ]; then verdict="ENGINE ERROR"
+  elif [ $o = F ] && ! c=$("$PY" -I "$ROOT/tests/certify.py" "$aag" $CERT 2>&1); then verdict="CERTIFICATE FAILED: $c"
   elif [ $o = T ] || [ $p = T ] || { [ $p = A ] && [ "$pd" = -1 ]; }; then verdict=timeout
   elif [ $o = F ] && [ $p = A ]; then verdict="WRONG PROOF (we say fixpoint, ABC finds counterexample at depth $pd)"
   elif [ $o = C ] && [ $p = P ]; then verdict="WRONG COUNTEREXAMPLE (ABC proves safe)"
@@ -43,6 +48,7 @@ check() {   # name aag aig
   elif [ $o = B ] && [ $p = A ] && [ "$pd" -le "$od" ]; then verdict="MISSED COUNTEREXAMPLE (ABC depth $pd, ours safe to $od)"
   fi
   tally[$o$p]=$(( ${tally[$o$p]:-0} + 1 ))
+  [ $o = F ] && [ "$verdict" = ok ] && CERTIFIED=$((CERTIFIED+1))
   case "$verdict" in
     ok)      PASS=$((PASS+1));;
     timeout) WARN=$((WARN+1)); echo "WARN $name: timeout";;
@@ -116,6 +122,7 @@ sec_end
 echo
 echo "Verdict pairs (ours,ABC): F=fixpoint C=counterexample B=bounded | P=proved A=counterexample"
 for k in "${!tally[@]}"; do echo "  $k: ${tally[$k]}"; done | sort
+echo "Fixpoints with a valid certificate (tests/certify.py): $CERTIFIED"
 echo "TOTAL ok=$PASS warn=$WARN FAILED=$FAIL"
 if [ $FAIL -eq 0 ]; then echo "ALL GOOD"; else echo "FAILURES FOUND"; fi
 [ $FAIL -eq 0 ]

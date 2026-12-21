@@ -92,6 +92,25 @@ static bool impliedByApprox(const LatchCNF& newI,
     return unsat;
 }
 
+// Certificate for a "Fixpoint reached!" result, written when ITP_CERT names a file.
+// R = init OR F1 OR ... OR Fm is an inductive invariant that implies every
+// output. Literals are latch index + 1 (latches in AIGER file order), negative
+// for a negated latch. Checked independently by tests/certify.py.
+static void writeCertificate(const std::vector<LatchCNF>& approx) {
+    const char* p = getenv("ITP_CERT");
+    if (!p || !*p) return;
+    std::ofstream out(p);
+    out << "c itp-bmc certificate: R = init OR F1 OR ... OR Fm\n";
+    out << "disjuncts " << approx.size() << "\n";
+    for (const auto& F : approx) {
+        out << "F " << F.size() << "\n";
+        for (const auto& c : F) {
+            for (auto [idx, neg] : c) out << (neg ? -(idx + 1) : (idx + 1)) << " ";
+            out << "0\n";
+        }
+    }
+}
+
 ModelChecker::ModelChecker(const AIG& aig) : aig(aig) {}
 
 bool ModelChecker::check(int maxBound, int skip) {
@@ -100,6 +119,7 @@ bool ModelChecker::check(int maxBound, int skip) {
     std::string proof_path  = workdir + "/proof.txt";
     std::string cnf_path    = workdir + "/out.cnf";
     std::string result_path = workdir + "/result.txt";
+    if (const char* cp = getenv("ITP_CERT")) std::remove(cp);
 
     if (aig.latches.empty()) {
         CNFGenerator g(aig);
@@ -114,6 +134,7 @@ bool ModelChecker::check(int maxBound, int skip) {
             fclose(rf);
         }
         if (sat) { std::cout << "Counterexample found at bound 0" << std::endl; return false; }
+        writeCertificate({});
         std::cout << "Fixpoint reached!" << std::endl;
         return true;
     }
@@ -211,6 +232,7 @@ bool ModelChecker::check(int maxBound, int skip) {
             }
 
             if (impliedByApprox(interpByLatch, approx, aig, workdir, minisat)) {
+                writeCertificate(approx);   // the new interpolant is inside init OR approx
                 std::cout << "Fixpoint reached!" << std::endl;
                 return true;
             }
