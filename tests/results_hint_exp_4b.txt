@@ -1,0 +1,25 @@
+step 4b hint order (co-targets) 2026-12-21, ITP_MAXCROSS=10000000, timeout 300s
+ring adj n=8 | original order | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 1148 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=313 | time=0.19s peakmem=13624KB | abc pdr: proved
+ring adj n=8 | shuffle 1      | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 1148 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=313 | time=0.22s peakmem=13624KB | abc pdr: proved
+ring adj n=8 | shuffle 2      | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 1148 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=313 | time=0.22s peakmem=13628KB | abc pdr: proved
+ring adj n=8 | shuffle 3      | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 1148 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=313 | time=0.20s peakmem=13608KB | abc pdr: proved
+ring adj n=9 | original order | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 2707 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=649 | time=1.13s peakmem=37488KB | abc pdr: proved
+ring adj n=9 | shuffle 1      | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 2707 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=649 | time=1.05s peakmem=38684KB | abc pdr: proved
+ring adj n=9 | shuffle 2      | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 2707 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=649 | time=1.11s peakmem=39804KB | abc pdr: proved
+ring adj n=9 | shuffle 3      | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 2707 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=649 | time=0.96s peakmem=38452KB | abc pdr: proved
+ring adj n=10 | original order | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 3387 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=992 | time=2.69s peakmem=104140KB | abc pdr: proved
+ring adj n=10 | shuffle 1      | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 3387 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=992 | time=2.60s peakmem=104196KB | abc pdr: proved
+ring adj n=10 | shuffle 2      | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 3387 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=992 | time=2.61s peakmem=104168KB | abc pdr: proved
+ring adj n=10 | shuffle 3      | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 3387 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=992 | time=2.66s peakmem=104152KB | abc pdr: proved
+ring all n=8 | original order | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 1226 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=251 | time=0.13s peakmem=8776KB | abc pdr: proved
+ring all n=8 | shuffle 1      | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 1226 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=251 | time=0.15s peakmem=8656KB | abc pdr: proved
+ring all n=8 | shuffle 2      | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 1226 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=251 | time=0.13s peakmem=8716KB | abc pdr: proved
+ring all n=8 | shuffle 3      | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 1226 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=251 | time=0.14s peakmem=8716KB | abc pdr: proved
+ring all n=9 | original order | Fixpoint reached! | cert: CERTIFIED (8 disjuncts, 2899 clauses) | last bound=1 | interpolation queries=9 | largest interpolant=507 | time=0.89s peakmem=22080KB | abc pdr: proved
+ring all n=9 | shuffle 1      | Fixpoint reached! | cert: CERTIFIED (8 disjuncts, 2899 clauses) | last bound=1 | interpolation queries=9 | largest interpolant=507 | time=0.95s peakmem=22240KB | abc pdr: proved
+ring all n=9 | shuffle 2      | Fixpoint reached! | cert: CERTIFIED (8 disjuncts, 2899 clauses) | last bound=1 | interpolation queries=9 | largest interpolant=507 | time=0.90s peakmem=22164KB | abc pdr: proved
+ring all n=9 | shuffle 3      | Fixpoint reached! | cert: CERTIFIED (8 disjuncts, 2899 clauses) | last bound=1 | interpolation queries=9 | largest interpolant=507 | time=0.90s peakmem=22208KB | abc pdr: proved
+ring all n=10 | original order | Fixpoint reached! | cert: CERTIFIED (9 disjuncts, 8005 clauses) | last bound=1 | interpolation queries=10 | largest interpolant=1509 | time=9.67s peakmem=160844KB | abc pdr: proved
+ring all n=10 | shuffle 1      | Fixpoint reached! | cert: CERTIFIED (9 disjuncts, 8005 clauses) | last bound=1 | interpolation queries=10 | largest interpolant=1509 | time=9.73s peakmem=161648KB | abc pdr: proved
+ring all n=10 | shuffle 2      | Fixpoint reached! | cert: CERTIFIED (9 disjuncts, 8005 clauses) | last bound=1 | interpolation queries=10 | largest interpolant=1509 | time=9.75s peakmem=161636KB | abc pdr: proved
+ring all n=10 | shuffle 3      | Fixpoint reached! | cert: CERTIFIED (9 disjuncts, 8005 clauses) | last bound=1 | interpolation queries=10 | largest interpolant=1509 | time=9.62s peakmem=161332KB | abc pdr: proved

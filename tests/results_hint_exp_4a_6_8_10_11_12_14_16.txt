@@ -1,0 +1,57 @@
+step 4a prove-first vs co-targets 2026-12-21, ITP_MAXCROSS=10000000, timeout 300s
+ring n=6 prep: hints refuted: 0 proven (inductive set): 5 candidates: 0 Houdini rounds: 1
+ring n=6 | base | Fixpoint reached! | cert: CERTIFIED (5 disjuncts, 172 clauses) | last bound=6 | interpolation queries=19 | largest interpolant=57 | time=0.09s peakmem=5560KB | abc pdr: proved
+ring n=6 | co   | Fixpoint reached! | cert: CERTIFIED (5 disjuncts, 167 clauses) | last bound=1 | interpolation queries=6 | largest interpolant=54 | time=0.02s peakmem=5456KB | abc pdr: proved
+ring n=6 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 2 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=1 | time=0.01s peakmem=5432KB | abc pdr: proved
+ringcnt n=6 prep: hints refuted: 0 proven (inductive set): 6 candidates: 0 Houdini rounds: 2
+ringcnt n=6 | base | Fixpoint reached! | cert: CERTIFIED (5 disjuncts, 352 clauses) | last bound=6 | interpolation queries=19 | largest interpolant=109 | time=0.09s peakmem=5612KB | abc pdr: proved
+ringcnt n=6 | co   | Fixpoint reached! | cert: CERTIFIED (5 disjuncts, 357 clauses) | last bound=1 | interpolation queries=6 | largest interpolant=117 | time=0.04s peakmem=5592KB | abc pdr: proved
+ringcnt n=6 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 6 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=5 | time=0.04s peakmem=5456KB | abc pdr: proved
+ring n=8 prep: hints refuted: 0 proven (inductive set): 7 candidates: 0 Houdini rounds: 1
+ring n=8 | base | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 1099 clauses) | last bound=8 | interpolation queries=25 | largest interpolant=284 | time=0.19s peakmem=6036KB | abc pdr: proved
+ring n=8 | co   | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 1148 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=313 | time=0.21s peakmem=13588KB | abc pdr: proved
+ring n=8 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 2 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=1 | time=0.01s peakmem=5496KB | abc pdr: proved
+ringcnt n=8 prep: hints refuted: 0 proven (inductive set): 8 candidates: 0 Houdini rounds: 2
+ringcnt n=8 | base | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 1693 clauses) | last bound=8 | interpolation queries=25 | largest interpolant=485 | time=0.21s peakmem=7944KB | abc pdr: proved
+ringcnt n=8 | co   | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 1893 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=494 | time=0.33s peakmem=18536KB | abc pdr: proved
+ringcnt n=8 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 6 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=5 | time=0.01s peakmem=5560KB | abc pdr: proved
+ring n=10 prep: hints refuted: 0 proven (inductive set): 9 candidates: 0 Houdini rounds: 1
+ring n=10 | base | Fixpoint reached! | cert: CERTIFIED (8 disjuncts, 6369 clauses) | last bound=10 | interpolation queries=30 | largest interpolant=1324 | time=3.57s peakmem=106036KB | abc pdr: proved
+ring n=10 | co   | Fixpoint reached! | cert: CERTIFIED (6 disjuncts, 3387 clauses) | last bound=1 | interpolation queries=7 | largest interpolant=992 | time=3.07s peakmem=104188KB | abc pdr: proved
+ring n=10 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 2 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=1 | time=0.01s peakmem=5544KB | abc pdr: proved
+ringcnt n=10 prep: hints refuted: 0 proven (inductive set): 10 candidates: 0 Houdini rounds: 2
+ringcnt n=10 | base | Fixpoint reached! | cert: CERTIFIED (8 disjuncts, 9818 clauses) | last bound=10 | interpolation queries=31 | largest interpolant=1976 | time=10.20s peakmem=412508KB | abc pdr: proved
+ringcnt n=10 | co   | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 8879 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=2028 | time=14.35s peakmem=436592KB | abc pdr: proved
+ringcnt n=10 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 6 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=5 | time=0.01s peakmem=5388KB | abc pdr: proved
+ring n=11 prep: hints refuted: 0 proven (inductive set): 10 candidates: 0 Houdini rounds: 1
+ring n=11 | base | Fixpoint reached! | cert: CERTIFIED (8 disjuncts, 10384 clauses) | last bound=11 | interpolation queries=33 | largest interpolant=2495 | time=11.78s peakmem=436368KB | abc pdr: proved
+ring n=11 | co   | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 14311 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=3908 | time=41.37s peakmem=1112516KB | abc pdr: proved
+ring n=11 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 2 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=1 | time=0.01s peakmem=5456KB | abc pdr: proved
+ringcnt n=11 prep: hints refuted: 0 proven (inductive set): 11 candidates: 0 Houdini rounds: 2
+ringcnt n=11 | base | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 16090 clauses) | last bound=11 | interpolation queries=32 | largest interpolant=4025 | time=36.23s peakmem=1064196KB | abc pdr: proved
+ringcnt n=11 | co   | Safe up to bound 40 (interpolation gave up at bound 1; bounded result only) | last bound=40 | interpolation queries=5 | largest interpolant=4076 | time=13.42s peakmem=898480KB | abc pdr: proved
+ringcnt n=11 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 6 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=5 | time=0.01s peakmem=5388KB | abc pdr: proved
+ring n=12 prep: hints refuted: 0 proven (inductive set): 11 candidates: 0 Houdini rounds: 1
+ring n=12 | base | Safe up to bound 40 (interpolation gave up at bound 12; bounded result only) | last bound=40 | interpolation queries=35 | largest interpolant=4075 | time=45.83s peakmem=981608KB | abc pdr: proved
+ring n=12 | co   | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 17748 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=4014 | time=59.14s peakmem=1403752KB | abc pdr: proved
+ring n=12 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 2 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=1 | time=0.01s peakmem=5500KB | abc pdr: proved
+ringcnt n=12 prep: hints refuted: 0 proven (inductive set): 12 candidates: 0 Houdini rounds: 2
+ringcnt n=12 | base | Safe up to bound 40 (interpolation gave up at bound 11; bounded result only) | last bound=40 | interpolation queries=25 | largest interpolant=8095 | time=8.68s peakmem=749556KB | abc pdr: proved
+ringcnt n=12 | co   | Safe up to bound 40 (interpolation gave up at bound 1; bounded result only) | last bound=40 | interpolation queries=4 | largest interpolant=8151 | time=4.83s peakmem=400628KB | abc pdr: proved
+ringcnt n=12 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 6 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=5 | time=0.01s peakmem=5460KB | abc pdr: proved
+ring n=14 prep: hints refuted: 0 proven (inductive set): 13 candidates: 0 Houdini rounds: 1
+ring n=14 | base | Safe up to bound 40 (interpolation gave up at bound 13; bounded result only) | last bound=40 | interpolation queries=29 | largest interpolant=15119 | time=7.16s peakmem=957168KB | abc pdr: proved
+ring n=14 | co   | Safe up to bound 40 (interpolation gave up at bound 1; bounded result only) | last bound=40 | interpolation queries=3 | largest interpolant=4414 | time=3.03s peakmem=675756KB | abc pdr: proved
+ring n=14 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 2 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=1 | time=0.01s peakmem=5548KB | abc pdr: proved
+ringcnt n=14 prep: hints refuted: 0 proven (inductive set): 14 candidates: 0 Houdini rounds: 2
+ringcnt n=14 | base | Safe up to bound 40 (interpolation gave up at bound 13; bounded result only) | last bound=40 | interpolation queries=28 | largest interpolant=26113 | time=3.27s peakmem=425356KB | abc pdr: proved
+ringcnt n=14 | co   | Safe up to bound 40 (interpolation gave up at bound 1; bounded result only) | last bound=40 | interpolation queries=4 | largest interpolant=30018 | time=15.11s peakmem=1043644KB | abc pdr: proved
+ringcnt n=14 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 6 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=5 | time=0.01s peakmem=5496KB | abc pdr: proved
+ring n=16 prep: hints refuted: 0 proven (inductive set): 15 candidates: 0 Houdini rounds: 1
+ring n=16 | base | Safe up to bound 40 (interpolation gave up at bound 15; bounded result only) | last bound=40 | interpolation queries=32 | largest interpolant=48934 | time=3.90s peakmem=451284KB | abc pdr: proved
+ring n=16 | co   | Safe up to bound 40 (interpolation gave up at bound 1; bounded result only) | last bound=40 | interpolation queries=3 | largest interpolant=12519 | time=1.33s peakmem=266340KB | abc pdr: proved
+ring n=16 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 2 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=1 | time=0.01s peakmem=5548KB | abc pdr: proved
+ringcnt n=16 prep: hints refuted: 0 proven (inductive set): 16 candidates: 0 Houdini rounds: 2
+ringcnt n=16 | base | Safe up to bound 40 (interpolation gave up at bound 15; bounded result only) | last bound=40 | interpolation queries=32 | largest interpolant=87266 | time=5.25s peakmem=686672KB | abc pdr: proved
+ringcnt n=16 | co   | Safe up to bound 40 (interpolation gave up at bound 1; bounded result only) | last bound=40 | interpolation queries=3 | largest interpolant=19768 | time=1.20s peakmem=164228KB | abc pdr: proved
+ringcnt n=16 | pf   | Fixpoint reached! | cert: CERTIFIED (2 disjuncts, 6 clauses) | last bound=1 | interpolation queries=3 | largest interpolant=5 | time=0.01s peakmem=5504KB | abc pdr: proved
