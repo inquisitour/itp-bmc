@@ -3,6 +3,7 @@
 #
 #   tests/hint_exp.sh 4a [n ...]   prove-first versus co-targets
 #   tests/hint_exp.sh 4b           does the order of the hints matter?
+#   tests/hint_exp.sh 4c [n ...]   mixed hints: some inductive, some only true
 #
 # 4a. For each family and size n, the engine runs on:
 #   base  the property alone (no hints)
@@ -14,6 +15,10 @@
 #                   property outright, so pf only shows the engine on top)
 #           ringcnt (tests/ringcnt.py; ring hints are proven, the property is
 #                   not, so the engine still has to work on the counter)
+# 4c. ringcnt with mixed hints (tests/ringcnt.py mixed / gap): base, then
+#     co-targets and prove-first for "mixed" (ring hints proven, counter
+#     hints stay candidates), and co-targets for "gap" (nothing is proven, so
+#     the prove-first file has the same outputs; only the prep line is shown).
 # 4b. Hints in co-target mode with the output order shuffled (seeds 1-3, plus
 #     the original order), ring adj and all, n = 8, 9, 10.
 #
@@ -102,6 +107,25 @@ case "$1" in
     done
   done
   ;;
+4c)
+  shift
+  NS="${*:-8 10 11 12 14 16}"
+  OUT="$T/results_hint_exp_4c_$(echo $NS | tr ' ' '_').txt"
+  echo "step 4c mixed hints (ringcnt) $(date +%F), ITP_MAXCROSS=$ITP_MAXCROSS, timeout ${TLIMIT}s" | tee "$OUT"
+  for n in $NS; do
+    b=$W/mx_base_$n.aag; c=$W/mx_co_$n.aag; p=$W/mx_pf_$n.aag
+    g=$W/gap_co_$n.aag; gp=$W/gap_pf_$n.aag
+    python3 "$T/ringcnt.py" $n base $b
+    python3 "$T/ringcnt.py" $n mixed $c
+    python3 "$T/ringcnt.py" $n gap $g
+    echo "mixed n=$n prep: $(prep $c $p)" | tee -a "$OUT"
+    echo "gap   n=$n prep: $(prep $g $gp)" | tee -a "$OUT"
+    run "ringcnt n=$n | base     " $b $b | tee -a "$OUT"
+    run "ringcnt n=$n | mixed co " $c $c | tee -a "$OUT"
+    run "ringcnt n=$n | mixed pf " $p $c | tee -a "$OUT"
+    run "ringcnt n=$n | gap co   " $g $g | tee -a "$OUT"
+  done
+  ;;
 *)
-  echo "usage: tests/hint_exp.sh 4a [n ...] | 4b"; exit 2;;
+  echo "usage: tests/hint_exp.sh 4a [n ...] | 4b | 4c [n ...]"; exit 2;;
 esac

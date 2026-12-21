@@ -14,15 +14,23 @@ Hints, extra outputs "latches i and j are never both set":
   base   none
   adj    all n adjacent pairs (i, i+1) and (n, 1); inductive on their own
   false  adj plus one false hint "latch n is never set" (fails at depth n-1)
+Mixed hints (true but not all inductive), as real designers would write them:
+  mixed  adj plus "counter is never 3" and "counter is never 7": the ring
+         hints are inductive, the counter hints are true but not inductive
+         (from 5 the counter can step to 7 as far as induction knows)
+  gap    adj without the pair (n/2, n/2+1), plus the two counter hints:
+         every hint is true, none is inductive, alone or together
 
-Usage: python3 ringcnt.py <n> base|adj|false <out.aag> [k=4]
+Usage: python3 ringcnt.py <n> base|adj|false|mixed|gap <out.aag> [k=4]
 """
 import sys
 
 n, mode, dst = int(sys.argv[1]), sys.argv[2], sys.argv[3]
 k = int(sys.argv[4]) if len(sys.argv) > 4 else 4
-if n < 3 or k < 2 or mode not in ("base", "adj", "false"):
-    sys.exit("usage: ringcnt.py <n>=3 base|adj|false <out.aag> [k>=2]")
+if n < 3 or k < 2 or mode not in ("base", "adj", "false", "mixed", "gap"):
+    sys.exit("usage: ringcnt.py <n>=3 base|adj|false|mixed|gap <out.aag> [k>=3]")
+if mode in ("mixed", "gap") and k < 3:
+    sys.exit("mixed/gap need k >= 3 (counter value 7)")
 
 ring = [2 * i for i in range(1, n + 1)]            # ring[i-1] = latch i
 cnt = [2 * (n + b + 1) for b in range(k)]          # counter bit b (bit 0 = LSB)
@@ -55,11 +63,22 @@ for b in range(1, k):
     is_one = AND(is_one, cnt[b] ^ 1)
 outputs = [OR(AND(ring[0], ring[1]), is_one)]
 
-if mode in ("adj", "false"):
+def equals(v):
+    lit = None
+    for b in range(k):
+        x = cnt[b] if (v >> b) & 1 else cnt[b] ^ 1
+        lit = x if lit is None else AND(lit, x)
+    return lit
+
+if mode in ("adj", "false", "mixed", "gap"):
     pairs = [(i, i + 1) for i in range(1, n)] + [(1, n)]
+    if mode == "gap":
+        pairs.remove((n // 2, n // 2 + 1))
     outputs += [AND(ring[i - 1], ring[j - 1]) for i, j in pairs]
 if mode == "false":
     outputs.append(ring[n - 1])
+if mode in ("mixed", "gap"):
+    outputs += [equals(3), equals(7)]
 
 M = nextvar - 1
 L = ["aag %d 0 %d %d %d" % (M, n + k, len(outputs), len(ands))]
