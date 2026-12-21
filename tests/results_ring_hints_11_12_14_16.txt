@@ -1,0 +1,21 @@
+ring hints 2026-11-24, ITP_MAXCROSS=10000000, timeout 300s
+n=11 | base | Fixpoint reached! | last bound=11 | interpolation queries=33 | largest interpolant=2495 | time=22.54s peakmem=437416KB | abc pdr: proved
+n=11 | adj | Fixpoint reached! | last bound=1 | interpolation queries=8 | largest interpolant=3908 | time=111.97s peakmem=1112944KB | abc pdr: proved
+n=11 | adjgap | Fixpoint reached! | last bound=2 | interpolation queries=10 | largest interpolant=2722 | time=53.64s peakmem=732412KB | abc pdr: proved
+n=11 | all | Fixpoint reached! | last bound=1 | interpolation queries=11 | largest interpolant=4326 | time=194.00s peakmem=1118516KB | abc pdr: proved
+n=11 | false | Counterexample found at bound 10 | last bound=10 | interpolation queries=32 | largest interpolant=1999 | time=7.71s peakmem=237012KB | abc pdr: counterexample | abc bmc3 depth=10
+n=12 | base | Safe up to bound 12 (interpolation gave up; bounded result only) | last bound=12 | interpolation queries=35 | largest interpolant=4075 | time=69.98s peakmem=980720KB | abc pdr: proved
+n=12 | adj | Fixpoint reached! | last bound=1 | interpolation queries=8 | largest interpolant=4014 | time=108.59s peakmem=1403604KB | abc pdr: proved
+n=12 | adjgap | Safe up to bound 2 (interpolation gave up; bounded result only) | last bound=2 | interpolation queries=11 | largest interpolant=3519 | time=72.28s peakmem=1335244KB | abc pdr: proved
+n=12 | all | TIMEOUT/ERROR | last bound=1 | interpolation queries=11 | largest interpolant=4090 | time=?s peakmem=?KB | abc pdr: proved
+n=12 | false | Safe up to bound 2 (interpolation gave up; bounded result only) | last bound=2 | interpolation queries=9 | largest interpolant=3967 | time=29.62s peakmem=865020KB | abc pdr: counterexample | abc bmc3 depth=11
+n=14 | base | Safe up to bound 13 (interpolation gave up; bounded result only) | last bound=13 | interpolation queries=29 | largest interpolant=15119 | time=9.34s peakmem=957144KB | abc pdr: proved
+n=14 | adj | Safe up to bound 1 (interpolation gave up; bounded result only) | last bound=1 | interpolation queries=3 | largest interpolant=4414 | time=3.95s peakmem=675704KB | abc pdr: proved
+n=14 | adjgap | Safe up to bound 1 (interpolation gave up; bounded result only) | last bound=1 | interpolation queries=3 | largest interpolant=5802 | time=7.76s peakmem=670232KB | abc pdr: proved
+n=14 | all | Safe up to bound 1 (interpolation gave up; bounded result only) | last bound=1 | interpolation queries=4 | largest interpolant=16016 | time=3.60s peakmem=528864KB | abc pdr: proved
+n=14 | false | Safe up to bound 1 (interpolation gave up; bounded result only) | last bound=1 | interpolation queries=3 | largest interpolant=2688 | time=0.77s peakmem=146488KB | abc pdr: counterexample | abc bmc3 depth=13
+n=16 | base | Safe up to bound 15 (interpolation gave up; bounded result only) | last bound=15 | interpolation queries=32 | largest interpolant=48934 | time=4.55s peakmem=451328KB | abc pdr: proved
+n=16 | adj | Safe up to bound 1 (interpolation gave up; bounded result only) | last bound=1 | interpolation queries=3 | largest interpolant=12519 | time=1.47s peakmem=266400KB | abc pdr: proved
+n=16 | adjgap | Safe up to bound 1 (interpolation gave up; bounded result only) | last bound=1 | interpolation queries=3 | largest interpolant=20301 | time=1.23s peakmem=92084KB | abc pdr: proved
+n=16 | all | Safe up to bound 1 (interpolation gave up; bounded result only) | last bound=1 | interpolation queries=4 | largest interpolant=51298 | time=6.77s peakmem=582876KB | abc pdr: proved
+n=16 | false | Safe up to bound 1 (interpolation gave up; bounded result only) | last bound=1 | interpolation queries=3 | largest interpolant=5529 | time=3.63s peakmem=689312KB | abc pdr: counterexample | abc bmc3 depth=15
