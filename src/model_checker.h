@@ -12,6 +12,8 @@ public:
     bool check(int maxBound, int skip = 0);
     
 private:
+    // Plain BMC from gaveUpAt+1 to maxBound, used after interpolation gives up
+    bool bmcOnly(int gaveUpAt, int maxBound, int skip);
     const AIG& aig;
 };
 

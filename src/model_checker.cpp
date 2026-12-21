@@ -113,6 +113,43 @@ static void writeCertificate(const std::vector<LatchCNF>& approx) {
 
 ModelChecker::ModelChecker(const AIG& aig) : aig(aig) {}
 
+// Plain BMC for bounds gaveUpAt+1 .. maxBound, after interpolation gave up at
+// bound gaveUpAt. Each query asks for a bad state at any frame up to the bound,
+// so the first SAT bound is the length of the shortest counterexample.
+bool ModelChecker::bmcOnly(int gaveUpAt, int maxBound, int skip) {
+    std::string workdir     = getWorkdir();
+    std::string minisat     = getBinaryDir() + "/minisatp/minisat";
+    std::string cnf_path    = workdir + "/out.cnf";
+    std::string result_path = workdir + "/result.txt";
+    for (int j = gaveUpAt + 1; j <= maxBound; j++) {
+        std::cout << "Checking bound " << j << " (BMC only)..." << std::endl;
+        CNFGenerator g(aig);
+        g.generateBMC(j, skip);
+        g.writeDIMACS(cnf_path);
+        std::remove(result_path.c_str());
+        (void)system((minisat + " " + cnf_path + " -r " + result_path + " > /dev/null 2>&1").c_str());
+        bool sat = false, unsat = false;
+        if (FILE* rf = fopen(result_path.c_str(), "r")) {
+            char l[16];
+            if (fgets(l, sizeof(l), rf)) { sat = (l[0] == 'S'); unsat = (l[0] == 'U'); }
+            fclose(rf);
+        }
+        if (sat) {
+            std::cout << "Counterexample found at bound " << j << std::endl;
+            return false;
+        }
+        if (!unsat) {
+            std::cerr << "ERROR: no solver result at bound " << j << std::endl;
+            std::cout << "Safe up to bound " << (j - 1) << " (interpolation gave up at bound "
+                      << gaveUpAt << "; bounded result only)" << std::endl;
+            return true;
+        }
+    }
+    std::cout << "Safe up to bound " << maxBound << " (interpolation gave up at bound "
+              << gaveUpAt << "; bounded result only)" << std::endl;
+    return true;
+}
+
 bool ModelChecker::check(int maxBound, int skip) {
     std::string workdir     = getWorkdir();
     std::string minisat     = getBinaryDir() + "/minisatp/minisat";
@@ -207,8 +244,10 @@ bool ModelChecker::check(int maxBound, int skip) {
                 interpolant = interp.computeInterpolant();
             } catch (const std::runtime_error& e) {
                 std::cout << "  " << e.what() << std::endl;
-                std::cout << "Safe up to bound " << k << " (interpolation gave up; bounded result only)" << std::endl;
-                return true;
+                // Interpolation gave up. No proof is possible any more, but keep
+                // looking for counterexamples (a bug, or a wrong hint) with plain BMC.
+                // BMC from init at bound k was already UNSAT (iteration 0 of this bound).
+                return bmcOnly(k, maxBound, skip);
             }
 
             int bad = 0;
