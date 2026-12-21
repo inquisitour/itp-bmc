@@ -1,0 +1,6 @@
+ring hints 2026-12-21, ITP_MAXCROSS=10000000, timeout 300s
+n=12 | base | Safe up to bound 40 (interpolation gave up at bound 12; bounded result only) | last bound=40 | interpolation queries=35 | largest interpolant=4075 | time=46.15s peakmem=982184KB | abc pdr: proved
+n=12 | adj | Fixpoint reached! | cert: CERTIFIED (7 disjuncts, 17748 clauses) | last bound=1 | interpolation queries=8 | largest interpolant=4014 | time=64.48s peakmem=1403628KB | abc pdr: proved
+n=12 | adjgap | Safe up to bound 40 (interpolation gave up at bound 2; bounded result only) | last bound=40 | interpolation queries=11 | largest interpolant=3519 | time=42.54s peakmem=1335192KB | abc pdr: proved
+n=12 | all | Fixpoint reached! | cert: CERTIFIED (11 disjuncts, 34120 clauses) | last bound=1 | interpolation queries=12 | largest interpolant=4090 | time=286.88s peakmem=1391164KB | abc pdr: proved
+n=12 | false | Counterexample found at bound 11 | last bound=11 | interpolation queries=9 | largest interpolant=3967 | time=30.87s peakmem=865004KB | abc pdr: counterexample | abc bmc3 depth=11
